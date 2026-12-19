@@ -1,0 +1,119 @@
+<!-- 约定详情 -->
+<view class="screen">
+  <scroll-view class="content contract" scroll-y>
+    <!-- 非已兑现状态才显示状态标签+标题（已兑现用小红花版式） -->
+    <block wx:if="{{record.status !== 'complete'}}">
+      <text class="tag {{tagClass}}">{{statusText}}</text>
+      <text class="contract-title">{{record.title}}</text>
+      <view class="metadata">{{metaText}}</view>
+    </block>
+
+    <!-- 约：邀请已发出，等朋友回应 -->
+    <block wx:if="{{record.status === 'pending'}}">
+      <image class="art envelope" src="/images/envelope.png" mode="aspectFit" />
+      <view class="stage-note">
+        <text class="stage-line">约定还没成立</text>
+        <text class="stage-sub">发给朋友，TA 答应后才算约好</text>
+      </view>
+    </block>
+
+    <!-- 约：双方已答应，但还没做到 -->
+    <block wx:elif="{{record.status === 'active'}}">
+      <image class="art hands {{isSuccess ? 'success' : ''}}" src="/images/hands.png" mode="aspectFit" wx:if="{{!editing}}" />
+
+      <view class="stage-note" wx:if="{{!editing}}">
+        <text class="stage-line">{{isSuccess ? '拉钩成功，约定成立' : (record.mode === 'friend' ? '你们已经约好了' : '约定已立下')}}</text>
+        <text class="stage-sub">{{record.mode === 'friend' ? '约好了，但还没做到' : '还没做到'}}</text>
+      </view>
+
+      <!-- 加到手机日历：到点由系统日历弹提醒，iPhone 和安卓都适用 -->
+      <view class="calendar-entry" wx:if="{{canAddCalendar && !editing}}">
+        <button class="calendar-btn {{calendarAdded ? 'added' : ''}}" bindtap="addToCalendar">
+          <image class="calendar-icon" src="/images/icons/calendar.png" mode="aspectFit" />
+          <text class="calendar-text">{{calendarAdded ? '已加到日历' : '加到日历'}}</text>
+        </button>
+        <text class="calendar-tip" wx:if="{{!calendarAdded}}">约定当天上午 9 点，手机日历会提醒你</text>
+      </view>
+
+      <view class="complete-form" wx:if="{{editing}}">
+        <text class="complete-label">留一句回忆</text>
+        <textarea
+          class="note-input"
+          placeholder="这一刻，你想记下什么？"
+          placeholder-class="placeholder"
+          maxlength="160"
+          value="{{note}}"
+          bindinput="onNoteInput"
+          auto-height
+        />
+
+        <text class="complete-label">添一张照片</text>
+        <view class="photo-grid">
+          <view class="photo-item" wx:for="{{photos}}" wx:key="*this">
+            <image class="photo-thumb" src="{{item}}" mode="aspectFill" />
+            <view class="photo-remove" data-index="{{index}}" catchtap="removePhoto">×</view>
+          </view>
+          <view class="photo-add" bindtap="choosePhoto" wx:if="{{photos.length < 3}}">
+            <text class="photo-add-icon">+</text>
+            <text class="photo-add-text">{{photos.length ? '再添一张' : '选一张照片'}}</text>
+          </view>
+        </view>
+        <view class="hint photo-hint">最多 3 张</view>
+
+        <button class="primary-btn" bindtap="confirmComplete">确认兑现</button>
+        <button class="quiet-btn" bindtap="closeComplete">先不记录</button>
+      </view>
+    </block>
+
+    <!-- 做：已兑现。小红花盖章 + 照片 + 回忆留言 -->
+    <block wx:elif="{{record.status === 'complete'}}">
+      <view class="kept-mark">
+        <image class="kept-flower {{celebrating ? 'flower-celebrate' : ''}}" src="/images/flower.png" mode="aspectFit" />
+        <text class="kept-status">{{celebrating ? (record.mode === 'friend' ? '我们做到了！' : '我做到了！') : '已兑现'}}</text>
+      </view>
+
+      <text class="kept-title">{{record.title}}</text>
+      <view class="kept-meta">
+        <text>{{record.mode === 'friend' ? '和朋友的约定' : '给自己的约定'}}</text>
+        <text wx:if="{{completedText}}">{{completedText}}做到</text>
+      </view>
+
+      <view class="photo-gallery" wx:if="{{photos.length}}">
+        <image
+          class="gallery-photo"
+          wx:for="{{photos}}"
+          wx:key="*this"
+          src="{{item}}"
+          mode="aspectFill"
+          data-src="{{item}}"
+          bindtap="previewPhoto"
+        />
+      </view>
+
+      <view class="kept-note" wx:if="{{record.note}}">
+        <text class="kept-note-label">回忆留言</text>
+        <text class="kept-note-text">{{record.note}}</text>
+      </view>
+
+      <button class="return-link" bindtap="goMemories">回到回忆</button>
+    </block>
+
+    <!-- 约：没约成 -->
+    <block wx:else>
+      <image class="art envelope" src="/images/envelope.png" mode="aspectFit" />
+      <view class="stage-note">
+        <text class="stage-line">{{statusText}}</text>
+        <text class="stage-sub">{{record.status === 'declined' ? '朋友这次没有答应' : '发起人收回了这个约定'}}</text>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="footer" wx:if="{{showActions}}">
+    <button class="primary-btn" wx:if="{{record.status === 'pending'}}" open-type="share">发给朋友</button>
+    <button class="quiet-btn" wx:if="{{record.status === 'pending'}}" bindtap="cancelInvite">撤回邀请</button>
+
+    <button class="primary-btn" wx:if="{{record.status === 'active' && !editing}}" bindtap="startComplete">
+      {{record.mode === 'friend' ? '我们做到了' : '我做到了'}}
+    </button>
+  </view>
+</view>

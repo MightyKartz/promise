@@ -1,0 +1,38 @@
+<!-- 写约定 -->
+<view class="screen">
+  <scroll-view class="content" scroll-y>
+    <image class="art envelope" src="/images/envelope.png" mode="aspectFit" />
+
+    <view class="segmented">
+      <view class="seg-btn {{mode === 'self' ? 'on' : ''}}" data-mode="self" bindtap="setMode">给自己</view>
+      <view class="seg-btn {{mode === 'friend' ? 'on' : ''}}" data-mode="friend" bindtap="setMode">和朋友</view>
+    </view>
+
+    <textarea
+      class="promise-input"
+      placeholder="写一句想做的事"
+      placeholder-class="placeholder"
+      maxlength="160"
+      value="{{title}}"
+      bindinput="onTitleInput"
+      auto-height
+    />
+
+    <picker mode="date" value="{{date}}" start="1900-01-01" end="2100-12-31" bindchange="onDateChange">
+      <view class="date-row">
+        <image class="date-icon" src="/images/icons/calendar.png" mode="aspectFit" />
+        <text class="date-label">约定日期</text>
+        <text class="date-value">{{date || '选一个日子'}}</text>
+      </view>
+    </picker>
+
+    <view class="hint">{{mode === 'friend' ? '发给朋友，TA 答应后约定才算成立。' : '这份约定仅自己可见。'}}</view>
+    <view class="hint calendar-hint" wx:if="{{date}}">约定成立后，可以加到手机日历，到点提醒你</view>
+  </scroll-view>
+
+  <view class="footer">
+    <button class="primary-btn {{canSave ? '' : 'is-disabled'}}" disabled="{{!canSave}}" bindtap="savePromise">
+      {{mode === 'friend' ? '发给朋友' : '保存约定'}}
+    </button>
+  </view>
+</view>

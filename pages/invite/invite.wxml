@@ -1,0 +1,82 @@
+<!-- 约定邀请 -->
+<view class="screen">
+  <!-- 加载中 -->
+  <view class="content invite" wx:if="{{state === 'loading'}}">
+    <view class="loading-text">正在打开邀请…</view>
+  </view>
+
+  <!-- 邀请失效 -->
+  <view class="content invite" wx:elif="{{state === 'invalid'}}">
+    <image class="art envelope" src="/images/envelope.png" mode="aspectFit" />
+    <text class="big-title">这份邀请已失效</text>
+    <view class="hint">请联系发起人重新发送邀请。</view>
+    <button class="primary-btn" bindtap="goHome">回到首页</button>
+  </view>
+
+  <!-- 我自己发起的邀请（还没人回应）：约定还没成立 -->
+  <view class="content invite" wx:elif="{{state === 'mine'}}">
+    <view class="invite-by">这是你发起的约定</view>
+    <text class="invite-title">{{record.title}}</text>
+    <view class="hint" wx:if="{{dateText}}">{{dateText}}</view>
+    <image class="art envelope" src="/images/envelope.png" mode="aspectFit" />
+    <view class="stage-note">
+      <text class="stage-line">约定还没成立</text>
+      <text class="stage-sub">朋友答应后，才算约好</text>
+    </view>
+    <button class="primary-btn accept-btn" open-type="share">发给朋友</button>
+    <button class="quiet-btn" bindtap="cancelInvite" disabled="{{acting}}">撤回邀请</button>
+  </view>
+
+  <!-- 朋友已答应：约定成立，但还没做到 -->
+  <view class="content invite" wx:elif="{{state === 'accepted'}}">
+    <image class="art hands" src="/images/hands.png" mode="aspectFit" />
+    <view class="stage-note">
+      <text class="stage-line">你们已经约好了</text>
+      <text class="stage-sub">约好了，但还没做到</text>
+    </view>
+    <button class="primary-btn" bindtap="goView">查看约定</button>
+  </view>
+
+  <!-- 已兑现 -->
+  <view class="content invite" wx:elif="{{state === 'completed'}}">
+    <image class="art flower" src="/images/flower.png" mode="aspectFit" />
+    <view class="stage-note">
+      <text class="stage-line">这个约定已经做到</text>
+      <text class="stage-sub">{{record.title}}</text>
+    </view>
+    <button class="primary-btn" bindtap="goView">查看约定</button>
+    <button class="quiet-btn" bindtap="goMemories">去看回忆</button>
+  </view>
+
+  <!-- 对方拒绝了 -->
+  <view class="content invite" wx:elif="{{state === 'declined'}}">
+    <image class="art envelope" src="/images/envelope.png" mode="aspectFit" />
+    <view class="stage-note">
+      <text class="stage-line">这次没约成</text>
+      <text class="stage-sub">{{isMine ? '朋友这次没有答应' : '你拒绝了这个约定'}}</text>
+    </view>
+    <button class="primary-btn" bindtap="goHome">回到首页</button>
+  </view>
+
+  <!-- 发起人已撤回 -->
+  <view class="content invite" wx:elif="{{state === 'cancelled'}}">
+    <image class="art envelope" src="/images/envelope.png" mode="aspectFit" />
+    <view class="stage-note">
+      <text class="stage-line">这份邀请已撤回</text>
+      <text class="stage-sub">发起人收回了这个约定</text>
+    </view>
+    <button class="primary-btn" bindtap="goHome">回到首页</button>
+  </view>
+
+  <!-- 有效邀请：朋友视角 -->
+  <view class="content invite" wx:else>
+    <view class="invite-by">你的朋友邀请你一起约定</view>
+    <text class="invite-title">{{record.title}}</text>
+    <view class="hint" wx:if="{{dateText}}">{{dateText}}</view>
+    <image class="art hands" src="/images/hands.png" mode="aspectFit" />
+    <view class="invite-actions">
+      <button class="primary-btn accept-btn" bindtap="accept" disabled="{{acting}}">拉钩，答应了</button>
+      <button class="quiet-btn" bindtap="decline" disabled="{{acting}}">这次先不了</button>
+    </view>
+  </view>
+</view>

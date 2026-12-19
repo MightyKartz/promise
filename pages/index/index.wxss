@@ -1,0 +1,108 @@
+/* 首页 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.header {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 136rpx;
+  padding: 40rpx 108rpx 16rpx;
+}
+.home-title {
+  font-size: 64rpx;
+  line-height: 1.35;
+  font-weight: 400;
+}
+.home-subtitle {
+  margin-top: 2rpx;
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+  text-transform: uppercase;
+  color: #765846;
+  opacity: 0.7;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  padding: 0 44rpx 36rpx;
+}
+
+.home-art {
+  display: block;
+  width: 560rpx;
+  height: 512rpx;
+  margin: 0 auto 20rpx;
+}
+
+.create-btn { margin: 0 auto 48rpx; }
+
+.section-title {
+  display: block;
+  font-size: 36rpx;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.ended-title { margin-top: 40rpx; }
+
+.list {
+  margin-top: 20rpx;
+  border-top: 1rpx solid #e4d1be;
+}
+.row {
+  display: flex;
+  width: 100%;
+  min-height: 112rpx;
+  align-items: center;
+  gap: 14rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #e4d1be;
+}
+.row-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 550;
+  font-size: 34rpx;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.row-icon {
+  width: 32rpx;
+  height: 32rpx;
+  flex: none;
+  opacity: 0.55;
+}
+
+.tab-bar {
+  flex: none;
+  display: flex;
+  border-top: 1rpx solid #e4d1be;
+  min-height: 122rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  min-height: 116rpx;
+  font-size: 26rpx;
+  color: #765846;
+}
+.tab.current {
+  color: #a74932;
+  font-weight: 750;
+}
+.tab-icon {
+  width: 44rpx;
+  height: 44rpx;
+}

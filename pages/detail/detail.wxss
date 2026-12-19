@@ -1,0 +1,281 @@
+/* 约定详情 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+.content {
+  flex: 1;
+  min-height: 0;
+  padding: 24rpx 44rpx 36rpx;
+}
+.contract { text-align: center; padding-top: 48rpx; }
+.contract-title {
+  display: block;
+  font-size: 58rpx;
+  line-height: 1.4;
+  margin: 24rpx 0 20rpx;
+  white-space: pre-wrap;
+}
+.metadata {
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #765846;
+  font-weight: 400;
+}
+
+.envelope { display: block; width: 336rpx; height: 238rpx; margin: 48rpx auto; }
+.hands { display: block; width: 631rpx; height: 400rpx; margin: 46rpx auto 0; }
+.hands.success { animation: seal 0.42s ease-out both; }
+@keyframes seal {
+  from { opacity: 0.32; transform: scale(0.88); }
+  70% { transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+.success-note { margin-top: 26rpx; }
+
+/* 阶段说明：明确区分「约好了」和「做到了」 */
+.stage-note {
+  margin-top: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+.stage-line {
+  font-size: 34rpx;
+  line-height: 1.5;
+  font-weight: 650;
+  color: #a74932;
+}
+.stage-sub {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #765846;
+}
+
+/* 加到手机日历 */
+.calendar-entry {
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14rpx;
+}
+.calendar-btn {
+  width: 100%;
+  min-height: 96rpx;
+  padding: 18rpx 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  border: 1rpx solid #dfbdaa;
+  border-radius: 28rpx;
+  background: #fcf0e5;
+  color: #a74932;
+  font-size: 30rpx;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.calendar-btn::after { border: none; }
+.calendar-btn.added {
+  background: transparent;
+  color: #765846;
+  border-color: #e4d1be;
+}
+.calendar-icon { width: 36rpx; height: 36rpx; flex: none; }
+.calendar-text { flex: none; }
+.calendar-tip {
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #765846;
+  text-align: center;
+}
+
+.thought {
+  text-align: left;
+  margin: 36rpx 0;
+  padding: 28rpx 32rpx;
+  border: 1rpx solid #e4d1be;
+  border-radius: 24rpx;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  font-size: 28rpx;
+}
+
+.complete-form { margin-top: 36rpx; text-align: left; }
+.complete-label { display: block; font-size: 28rpx; margin-bottom: 16rpx; }
+.note-input {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 24rpx;
+  border: 1rpx solid #e4d1be;
+  border-radius: 24rpx;
+  background: rgba(255, 250, 244, 0.3);
+  font-size: 28rpx;
+  line-height: 1.55;
+  margin-bottom: 24rpx;
+}
+.placeholder { color: #765846; }
+.complete-form .primary-btn { margin-bottom: 12rpx; }
+
+/* 照片上传 */
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+.photo-item {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  border: 1rpx solid #e4d1be;
+}
+.photo-thumb { width: 100%; height: 100%; display: block; }
+.photo-remove {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: rgba(80, 45, 29, 0.72);
+  color: #fffaf4;
+  font-size: 30rpx;
+  line-height: 44rpx;
+  text-align: center;
+}
+.photo-add {
+  width: 180rpx;
+  height: 180rpx;
+  border: 2rpx dashed #e4d1be;
+  border-radius: 20rpx;
+  background: rgba(255, 250, 244, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+.photo-add-icon { font-size: 48rpx; color: #a74932; line-height: 1; }
+.photo-add-text { font-size: 24rpx; color: #765846; }
+.photo-hint { text-align: left; font-size: 24rpx; margin: 0 0 32rpx; }
+
+/* 已兑现照片墙 */
+.photo-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  justify-content: center;
+  margin: 32rpx 0 8rpx;
+}
+.gallery-photo {
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #e4d1be;
+  background: #fffaf4;
+}
+.memory-art {
+  display: block;
+  width: 100%;
+  height: 420rpx;
+  margin: 40rpx auto 0;
+}
+
+/* 已兑现：小红花盖章版式（对标原型 kept） */
+.kept-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  margin-top: 16rpx;
+}
+.kept-flower {
+  display: block;
+  width: 168rpx;
+  height: 168rpx;
+}
+.kept-flower.flower-celebrate { animation: flower-stamp 0.46s cubic-bezier(0.18, 0.73, 0.25, 1) both; }
+@keyframes flower-stamp {
+  from { opacity: 0; transform: scale(1.27) rotate(-11deg); }
+  65% { opacity: 1; transform: scale(0.93) rotate(4deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kept-flower.flower-celebrate { animation: none; }
+}
+.kept-status {
+  margin-top: 4rpx;
+  color: #a74932;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.kept-title {
+  display: block;
+  font-size: 56rpx;
+  line-height: 1.4;
+  margin: 24rpx auto 14rpx;
+  white-space: pre-wrap;
+}
+.kept-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6rpx 26rpx;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #765846;
+}
+.kept-note {
+  margin: 46rpx 0 0;
+  padding: 28rpx 32rpx;
+  border: 1rpx solid #eedccd;
+  border-radius: 28rpx;
+  background: #fcf0e5;
+  text-align: left;
+}
+.kept-note-label {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #765846;
+  font-size: 26rpx;
+  font-weight: 650;
+}
+.kept-note-text {
+  display: block;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  font-size: 28rpx;
+}
+.return-link {
+  width: 100%;
+  min-height: 88rpx;
+  margin-top: 40rpx;
+  border: 1rpx solid #dfbdaa;
+  border-radius: 28rpx;
+  background: transparent;
+  color: #a74932;
+  font-weight: 650;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.return-link::after { border: none; }
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 26rpx 44rpx 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background: #fbf5ed;
+}
+.footer .quiet-btn { margin-top: 12rpx; }

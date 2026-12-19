@@ -1,0 +1,45 @@
+<!-- 首页：我们约好 -->
+<view class="screen">
+  <view class="header">
+    <text class="home-title">我们约好</text>
+    <text class="home-subtitle">Promise</text>
+  </view>
+
+  <scroll-view class="content {{compact ? 'compact' : ''}}" scroll-y>
+    <image class="art home-art" src="/images/home.png" mode="aspectFit" />
+    <button class="primary-btn create-btn" bindtap="goNew">写一个约定</button>
+
+    <block wx:if="{{ongoing.length}}">
+      <text class="section-title">进行中的约定</text>
+      <view class="list">
+        <view class="row" wx:for="{{ongoing}}" wx:key="id" data-id="{{item.id}}" bindtap="goView">
+          <text class="row-title">{{item.title}}</text>
+          <text class="tag {{item.tagClass}}">{{item.statusText}}</text>
+          <image class="row-icon" src="/images/icons/next.png" mode="aspectFit" />
+        </view>
+      </view>
+    </block>
+
+    <block wx:if="{{ended.length}}">
+      <text class="section-title ended-title">已结束</text>
+      <view class="list">
+        <view class="row" wx:for="{{ended}}" wx:key="id" data-id="{{item.id}}" bindtap="goView">
+          <text class="row-title">{{item.title}}</text>
+          <text class="tag {{item.tagClass}}">{{item.statusText}}</text>
+          <image class="row-icon" src="/images/icons/next.png" mode="aspectFit" />
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="tab-bar">
+    <view class="tab current">
+      <image class="tab-icon" src="/images/icons/promise-active.png" mode="aspectFit" />
+      <text>约定</text>
+    </view>
+    <view class="tab" bindtap="goMemories">
+      <image class="tab-icon" src="/images/icons/memory.png" mode="aspectFit" />
+      <text>回忆</text>
+    </view>
+  </view>
+</view>

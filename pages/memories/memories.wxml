@@ -1,0 +1,38 @@
+<!-- 回忆 -->
+<view class="screen">
+  <scroll-view class="content archive" scroll-y>
+    <!-- 标题卡片：左标题计数，右纪念相册 -->
+    <view class="archive-heading">
+      <view class="archive-heading-text">
+        <text class="archive-title">兑现的约定</text>
+        <text class="metadata">共 {{memories.length}} 个</text>
+      </view>
+      <image class="archive-album" src="/images/album.png" mode="aspectFit" />
+    </view>
+
+    <view class="list memory-list" wx:if="{{memories.length}}">
+      <view class="row memory-row" wx:for="{{memories}}" wx:key="id" data-id="{{item.id}}" bindtap="goView">
+        <image class="row-thumb" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}" />
+        <view class="row-main">
+          <text class="row-title">{{item.title}}</text>
+          <text class="metadata">{{item.completedText}}兑现</text>
+          <text class="memory-excerpt" wx:if="{{item.note}}">{{item.note}}</text>
+        </view>
+        <image class="row-icon" src="/images/icons/next.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="empty" wx:else>约定兑现以后，就会收在这里。</view>
+  </scroll-view>
+
+  <view class="tab-bar">
+    <view class="tab" bindtap="goHome">
+      <image class="tab-icon" src="/images/icons/promise.png" mode="aspectFit" />
+      <text>约定</text>
+    </view>
+    <view class="tab current">
+      <image class="tab-icon" src="/images/icons/memory-active.png" mode="aspectFit" />
+      <text>回忆</text>
+    </view>
+  </view>
+</view>

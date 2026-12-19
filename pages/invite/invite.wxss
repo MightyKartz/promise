@@ -1,0 +1,82 @@
+/* 约定邀请 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+.content {
+  flex: 1;
+  min-height: 0;
+  padding: 0 44rpx 36rpx;
+  overflow-y: auto;
+}
+.invite { text-align: center; padding-top: 80rpx; }
+.envelope { display: block; width: 336rpx; height: 238rpx; margin: 8rpx auto 48rpx; }
+.big-title {
+  display: block;
+  font-size: 50rpx;
+  line-height: 1.4;
+  margin: 52rpx 0 0;
+  white-space: pre-wrap;
+}
+.invite-by {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #765846;
+}
+.invite-title {
+  display: block;
+  font-size: 60rpx;
+  line-height: 1.4;
+  margin: 52rpx 0 0;
+  white-space: pre-wrap;
+}
+.hands {
+  display: block;
+  width: 631rpx;
+  height: 400rpx;
+  margin: 46rpx auto 0;
+}
+.flower {
+  display: block;
+  width: 240rpx;
+  height: 240rpx;
+  margin: 24rpx auto 0;
+}
+.invite-actions { margin-top: 40rpx; }
+.invite-actions .quiet-btn { margin-top: 16rpx; }
+.invite .primary-btn { margin-top: 48rpx; }
+.invite .quiet-btn { margin-top: 16rpx; }
+
+/* 阶段说明：区分「约好了」和「做到了」 */
+.stage-note {
+  margin-top: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+.stage-line {
+  font-size: 34rpx;
+  line-height: 1.5;
+  font-weight: 650;
+  color: #a74932;
+}
+.stage-sub {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #765846;
+}
+
+/* 主按钮加个强调效果，拉钩是核心动作 */
+.accept-btn {
+  box-shadow: 0 8rpx 24rpx rgba(167, 73, 50, 0.25);
+}
+
+.loading-text {
+  margin-top: 200rpx;
+  font-size: 28rpx;
+  color: #765846;
+  text-align: center;
+}

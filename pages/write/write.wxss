@@ -1,0 +1,91 @@
+/* 写约定 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  padding: 24rpx 44rpx 36rpx;
+}
+
+.envelope {
+  display: block;
+  width: 336rpx;
+  height: 238rpx;
+  margin: 8rpx auto 48rpx;
+}
+
+.segmented {
+  display: flex;
+  border: 1rpx solid #e4d1be;
+  border-radius: 32rpx;
+  padding: 4rpx;
+  margin-bottom: 40rpx;
+}
+.seg-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 84rpx;
+  border-radius: 26rpx;
+  font-weight: 650;
+  font-size: 30rpx;
+}
+.seg-btn.on {
+  color: #fffaf4;
+  background: #a74932;
+}
+
+.promise-input {
+  width: 100%;
+  min-height: 208rpx;
+  padding: 28rpx;
+  border: 1rpx solid #e4d1be;
+  border-radius: 24rpx;
+  background: rgba(255, 250, 244, 0.3);
+  font-size: 30rpx;
+  line-height: 1.55;
+  color: #502d1d;
+}
+.placeholder { color: #765846; }
+
+.date-row {
+  width: 100%;
+  min-height: 108rpx;
+  margin-top: 28rpx;
+  padding: 18rpx 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  border: 1rpx solid #e4d1be;
+  border-radius: 24rpx;
+  background: rgba(255, 250, 244, 0.3);
+  font-size: 28rpx;
+}
+.date-icon { width: 36rpx; height: 36rpx; flex: none; }
+.date-label { color: #502d1d; }
+.date-value { margin-left: auto; color: #765846; }
+
+.hint {
+  text-align: center;
+  margin: 26rpx 0;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #765846;
+}
+.calendar-hint {
+  margin-top: -8rpx;
+  font-size: 24rpx;
+}
+
+.footer {
+  flex: none;
+  padding: 26rpx 44rpx 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background: #fbf5ed;
+}

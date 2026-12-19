@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/write/write",
+    "pages/detail/detail",
+    "pages/invite/invite",
+    "pages/memories/memories"
+  ],
+  "window": {
+    "navigationBarTitleText": "Promise 拉钩钩",
+    "navigationBarBackgroundColor": "#FBF5ED",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FBF5ED",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

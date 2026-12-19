@@ -1,0 +1,81 @@
+/* 全局设计系统 —— 复刻原型 women-yuehao.html */
+page {
+  background: #fbf5ed;
+  color: #502d1d;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+}
+
+view, text, button, input, textarea, scroll-view, image {
+  box-sizing: border-box;
+}
+
+/* 主按钮 */
+.primary-btn {
+  width: 100%;
+  min-height: 104rpx;
+  padding: 20rpx 28rpx;
+  border: none;
+  border-radius: 32rpx;
+  background: #a74932;
+  color: #fffaf4;
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.primary-btn::after { border: none; }
+.primary-btn:hover { background: #8a3a27; }
+.primary-btn.is-disabled { opacity: 0.48; }
+
+/* 次要按钮 */
+.quiet-btn {
+  width: 100%;
+  min-height: 88rpx;
+  padding: 14rpx 20rpx;
+  border: none;
+  border-radius: 24rpx;
+  background: transparent;
+  color: #765846;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.quiet-btn::after { border: none; }
+
+/* 状态标签：约定阶段与实现阶段用不同色，避免「约好了」被读成「做到了」 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  flex: none;
+  background: #f4e2d4;
+  color: #813e2a;
+}
+/* 等朋友回应：虚线框，尚未成立 */
+.tag.waiting {
+  background: transparent;
+  border: 1rpx dashed #d3b9a3;
+  color: #765846;
+}
+/* 已约好：实心但偏淡，只是约定成立 */
+.tag.agreed { background: #f8e8cb; color: #754426; }
+/* 已兑现：实现完成 */
+.tag.done { background: #e7edf0; color: #365669; }
+
+/* 提示文字 */
+.hint {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #765846;
+}
+
+/* 插画通用 */
+.art {
+  display: block;
+}

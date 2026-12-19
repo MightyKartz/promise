@@ -1,0 +1,17 @@
+# 依赖
+node_modules/
+
+# 微信开发者工具私有配置
+project.private.config.json
+
+# WorkBuddy 工程内部数据
+.workbuddy/
+
+# 系统垃圾文件（外置卷会自动生成 ._* 伴生文件）
+.DS_Store
+._*
+.AppleDouble
+
+# 宣传素材（不属于小程序包体）
+*.mp4
+*.jpg

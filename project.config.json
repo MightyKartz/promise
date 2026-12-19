@@ -1,0 +1,31 @@
+{
+  "description": "Promise 拉钩钩 - 承诺卡片小程序",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      },
+      {
+        "type": "prefix",
+        "value": "promise_lagougou"
+      },
+      {
+        "type": "suffix",
+        "value": ".mp4"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "wx4883ca763531461c",
+  "projectname": "拉钩钩",
+  "miniprogramRoot": "./"
+}
